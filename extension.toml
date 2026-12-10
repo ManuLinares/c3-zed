@@ -6,8 +6,8 @@ authors = ["Manu Linares <mbarriolinares@gmail.com>", "Aiden Olsen <olsenaiden33
 description = "C3 language support for Zed"
 repository = "https://github.com/ManuLinares/c3-zed"
 
-[language_servers.c3_ls]
-name = "c3_ls"
+[language_servers.c3ls]
+name = "c3ls"
 languages = ["C3"]
 
 [grammars.c3]

@@ -7,17 +7,17 @@ C3 language support for the [Zed editor](https://zed.dev).
 - Syntax highlighting via [tree-sitter-c3](https://github.com/c3lang/tree-sitter-c3)
 - Outline view
 - Indentation rules
-- Automatic LSP management via [c3_ls](https://github.com/ManuLinares/c3_ls) (downloads precompiled binaries or resolves `c3_ls` from `PATH`)
+- Automatic LSP management via [c3ls](https://github.com/c3lang/c3ls) (downloads precompiled binaries or resolves `c3ls` from `PATH`)
 
-## Custom `c3_ls` binary
+## Custom `c3ls` binary
 
 Set the path in Zed's `settings.json` (takes precedence over `PATH`):
 
 ```json
 "lsp": {
-  "c3_ls": {
+  "c3ls": {
     "binary": {
-      "path": "/path/to/c3_ls",
+      "path": "/path/to/c3ls",
       "arguments": []
     }
   }

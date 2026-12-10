@@ -18,7 +18,7 @@ impl C3Extension {
 		worktree: &zed::Worktree,
 	) -> Result<String> {
 		// 1. Prefer binary from PATH if present
-		if let Some(path) = worktree.which("c3_ls") {
+		if let Some(path) = worktree.which("c3ls") {
 			return Ok(path);
 		}
 
@@ -39,19 +39,19 @@ impl C3Extension {
 
 		let (os_str, arch_str, file_type, binary_name) = match (platform, arch) {
 			(Os::Linux, Architecture::X8664) => {
-				("linux", "x86_64", DownloadedFileType::GzipTar, "c3_ls")
+				("linux", "x86_64", DownloadedFileType::GzipTar, "c3ls")
 			}
 			(Os::Linux, Architecture::Aarch64) => {
-				("linux", "aarch64", DownloadedFileType::GzipTar, "c3_ls")
+				("linux", "aarch64", DownloadedFileType::GzipTar, "c3ls")
 			}
 			(Os::Mac, Architecture::X8664) => {
-				("macos", "x86_64", DownloadedFileType::GzipTar, "c3_ls")
+				("macos", "x86_64", DownloadedFileType::GzipTar, "c3ls")
 			}
 			(Os::Mac, Architecture::Aarch64) => {
-				("macos", "aarch64", DownloadedFileType::GzipTar, "c3_ls")
+				("macos", "aarch64", DownloadedFileType::GzipTar, "c3ls")
 			}
 			(Os::Windows, Architecture::X8664) => {
-				("windows", "x86_64", DownloadedFileType::Zip, "c3_ls.exe")
+				("windows", "x86_64", DownloadedFileType::Zip, "c3ls.exe")
 			}
 			_ => {
 				return Err(format!(
@@ -67,7 +67,7 @@ impl C3Extension {
 		};
 
 		let release = match latest_github_release(
-			"ManuLinares/c3_ls",
+			"c3lang/c3ls",
 			GithubReleaseOptions {
 				require_assets: true,
 				pre_release: false,
@@ -82,7 +82,7 @@ impl C3Extension {
 			}
 		};
 
-		let asset_name = format!("c3_ls-{os_str}-{arch_str}.{extension}");
+		let asset_name = format!("c3ls-{os_str}-{arch_str}.{extension}");
 
 		let asset = release
 			.assets
